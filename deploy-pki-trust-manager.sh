@@ -688,7 +688,7 @@ services:
   caapi:
     hostname: caapi.local
     container_name: caapi
-    image: securetron.azurecr.io/caapiee:${CAAPI_TAG:-latest}
+    image: ghcr.io/securetron-gh/caapiee:${CAAPI_TAG:-latest}
     networks:
       - application-bridge
     ports:
@@ -705,7 +705,7 @@ services:
   certapi:
     hostname: certapi.local
     container_name: certapi
-    image: securetron.azurecr.io/certapiee:${CERTAPI_TAG:-latest}
+    image: ghcr.io/securetron-gh/certapiee:${CERTAPI_TAG:-latest}
     depends_on:
       caapi:
         condition: service_started
@@ -750,7 +750,7 @@ services:
   cmsweb:
     hostname: cmsweb.local
     container_name: cmsweb
-    image: securetron.azurecr.io/pkimain:${PKIMAIN_TAG:-latest}
+    image: ghcr.io/securetron-gh/pkimain:${PKIMAIN_TAG:-latest}
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -802,7 +802,7 @@ services:
   certexpired:
     hostname: certexpired.local
     container_name: certexpired
-    image: securetron.azurecr.io/certexpired:${CERTEXPIRED_TAG:-latest}
+    image: ghcr.io/securetron-gh/certexpired:${CERTEXPIRED_TAG:-latest}
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -883,10 +883,10 @@ step "7/8 — Pulling container images"
 
 IMAGES=(
   "mcr.microsoft.com/mssql/server:2022-latest"
-  "securetron.azurecr.io/pkimain:latest"
-  "securetron.azurecr.io/certapiee:latest"
-  "securetron.azurecr.io/caapiee:latest"
-  "securetron.azurecr.io/certexpired:latest"
+  "ghcr.io/securetron-gh/pkimain:latest"
+  "ghcr.io/securetron-gh/certapiee:latest"
+  "ghcr.io/securetron-gh/caapiee:latest"
+  "ghcr.io/securetron-gh/certexpired:latest"
   "nginx:alpine"
 )
 
